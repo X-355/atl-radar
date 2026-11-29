@@ -510,7 +510,7 @@ try { const t = localStorage.getItem("ct.theme") || localStorage.getItem("cblab.
         return el;
       })(),
       ...(c ? [
-        tile("Return per $1, worse price", pct(c.mean), (c.lo != null ? "95% range " + pct(c.lo) + " to " + pct(c.hi) + " · " + n + " trades" : n + (n === 1 ? " trade" : " trades") + " so far, range needs 2+") + (c.mean < -1 ? " · below −100% because the fee is paid on top of the stake" : ""), c.mean >= 0 ? "cb-good" : "cb-bad"),
+        tile("Return per $1, worse price", pct(c.mean), (c.lo != null ? "95% range " + pct(c.lo) + " to " + pct(c.hi) + " · " + n + " trades" : n + (n === 1 ? " trade" : " trades") + " so far, range needs 2+") + (c.mean < -1 ? " · below −100% because the fee is paid on top of the stake" : "") + (t.stake_fits_at_best_ask_pct != null ? " · the full $10 was on offer at the best price in " + Math.round(t.stake_fits_at_best_ask_pct) + "% of trades; the rest assume a fill a real order might not get" : ""), c.mean >= 0 ? "cb-good" : "cb-bad"),
         tile("Always buy the favourite, same windows", fav ? pct(fav.mean) : "—", "the bar the bot has to beat" + (fav && fav.n != null ? " · " + fav.n + (fav.n === 1 ? " trade" : " trades") + " so far" + (fav.n < 30 ? ", too few to judge" : "") : ""), "")
       ] : [
         tile("Checks since the freshness check", ck ? ck.total.toLocaleString("en-US") : "—", ck ? ck.no_trade + " no edge · " + ck.skipped + " skipped (stale or missing data)" : "", ""),
