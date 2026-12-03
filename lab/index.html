@@ -372,7 +372,7 @@ try { const t = localStorage.getItem("ct.theme") || localStorage.getItem("cblab.
 
   <h2 id="polymarket">5 · Polymarket 5-minute Bitcoin markets: are the prices fair?</h2>
   <p class="cb-lede"><b>Mostly yes, and the costs eat everything except one narrow window.</b> Every 5 minutes Polymarket opens an "Up or Down" market on Bitcoin. We replayed the full order book of every well-covered day and asked three things: does the price match how often each side really wins, can a model forecast better than the price, and does any simple rule make money after the spread and Polymarket's taker fee? From 4 minutes left down to about 1 minute, the market's own price forecast the result at least as well as our models, the simple rules lost money after costs, and the models' few small wins were within noise. The exception is the last 30 seconds, where a gradient-tree model forecast better than the price and made money on both halves of the data. That zone is a speed race against bots, so treat it as a lead to paper-test, not a proven edge.</p>
-  <p class="cb-note"><b>No real trades:</b> section 5 replays recorded market data and Polybot in section 6 uses pretend money only. Polymarket is not available in every country; check your local rules before using it. Research, not financial advice.</p>
+  <p class="cb-note"><b>No real trades:</b> section 5 replays recorded market data and Polybot in section 6 used pretend money only. Polymarket is not available in every country; check your local rules before using it. Research, not financial advice.</p>
   <p class="cb-note" id="pm-src">Loading…</p>
   <div class="cb-tiles" id="pm-tiles"><div class="cb-pending">Loading the Polymarket study…</div></div>
 
@@ -462,19 +462,21 @@ try { const t = localStorage.getItem("ct.theme") || localStorage.getItem("cblab.
 })();
 </script>
 
-  <h2 id="polybot">6 · Polybot: live paper test of the last-30-seconds lead</h2>
-  <p class="cb-lede">Section 5 found one lead: in the last 30 seconds of a 5-minute Bitcoin market, a gradient-tree model beat the market's price on both halves of the data. <b>Polybot tests that live, with pretend money only.</b> It runs around the clock on a small cloud server. 30 and 10 seconds before each window closes, it buys one side with a pretend $10, but only if the model's probability minus the price and Polymarket's fee is more than 2¢. Every trade is then scored against Polymarket's official result. The pass/fail rules were written down before the results came in, and the test can only pass if it beats simply buying the favourite.</p>
-  <p class="cb-note" id="pb-src">Loading the live log…</p>
-  <div class="cb-tiles" id="pb-tiles"><div class="cb-pending">Loading Polybot's live results…</div></div>
+  <h2 id="polybot">6 · Polybot: live paper test of the last-30-seconds lead (stopped)</h2>
+  <p class="cb-lede">Section 5 found one lead: in the last 30 seconds of a 5-minute Bitcoin market, a gradient-tree model beat the market's price on both halves of the data. <b>Polybot tested that live, with pretend money only, from 27 November to 2 December 2026.</b> It ran around the clock on a small cloud server. 30 and 10 seconds before each window closed, it bought one side with a pretend $10, but only if the model's probability minus the price and Polymarket's fee was more than 2¢. Every trade was then scored against Polymarket's official result. The pass/fail rules were written down before the results came in, and the test could only pass if it beat simply buying the favourite.</p>
+  <p class="cb-note"><b>Why it stopped:</b> on 2 December 2026 at 06:19 UTC, the live Bitcoin price feed the bot read from Polymarket went silent, as Polymarket moved its price feeds to a new service. That service needs API keys made from a wallet, and this project uses no wallet and no keys, so the test was stopped on 3 December. Switching to a different price source would have changed what was being measured, so it would have to be a new test with its own rules. <b>What it found before stopping:</b> 14 counted trades lost 59¢ per $1 staked (95% range −89¢ to −30¢), while buying the favourite at the same moments made about +6¢, and the bot found only 39% of the trading chances the backtest expected. That is far short of the 300 trades the rules required for a verdict, so it isn't an official one, but there was no sign of an edge. <a href="https://github.com/X-355/polybot/blob/main/research/results/polybot_final.md" target="_blank" rel="noopener">Full write-up</a>.</p>
+  <p class="cb-note" id="pb-src">Loading the final results…</p>
+  <div class="cb-tiles" id="pb-tiles"><div class="cb-pending">Loading Polybot's final results…</div></div>
   <div class="cb-card">
-    <h3 style="margin:0 0 var(--cds-gap-sm)">Latest paper trades</h3>
+    <h3 style="margin:0 0 var(--cds-gap-sm)">Its paper trades</h3>
     <div class="cb-scroll"><table id="pb-table"><thead><tr><th class="cb-l">Decided (your time)</th><th>Seconds left</th><th class="cb-l">Bought</th><th>Price</th><th>1 s later</th><th class="cb-l">Result</th><th>Profit on $10 (worse price)</th><th class="cb-l">Counts in test?</th></tr></thead><tbody></tbody></table></div>
-    <p class="cb-note">"Worse price" means each trade is scored at the higher of the price when the bot decided and the price one second later, after Polymarket's taker fee (0.05 × price × (1 − price) per share). The fee is paid on top of the stake, so a trade that loses everything comes out slightly worse than −100% (about −$10.46 on $10). The first 6 trades, made before the bot measured how fresh its order-book prices were, don't count. Full logs: <a href="https://github.com/X-355/polybot/tree/main/data" target="_blank" rel="noopener">github.com/X-355/polybot</a>.</p>
+    <p class="cb-note">"Worse price" means each trade was scored at the higher of the price when the bot decided and the price one second later, after Polymarket's taker fee (0.05 × price × (1 − price) per share). The fee is paid on top of the stake, so a trade that loses everything comes out slightly worse than −100% (about −$10.46 on $10). The first 6 trades, made before the bot measured how fresh its order-book prices were, didn't count. Full logs: <a href="https://github.com/X-355/polybot/tree/main/data" target="_blank" rel="noopener">github.com/X-355/polybot</a>.</p>
   </div>
 <script>
 (function () {
   const $ = (id) => document.getElementById(id);
-  const SRC = "https://raw.githubusercontent.com/X-355/polybot/main/data/summary.json";
+  const SRC = "https://raw.githubusercontent.com/X-355/polybot/main/data/summary.json";   // final log, no longer updated
+  const FINAL = "https://raw.githubusercontent.com/X-355/polybot/main/data/final.json";
   const pct = (v, d = 1) => { if (v == null) return "—"; const a = Math.abs(v * 100).toFixed(d); return (+a === 0 ? "" : v > 0 ? "+" : "−") + a + "%"; };
   const usd = (v) => v == null ? "—" : (v < 0 ? "−$" : "+$") + Math.abs(v).toFixed(2);
   const tile = (k, v, s, cls) => { const t = document.createElement("div"); t.className = "cb-tile";
@@ -487,36 +489,18 @@ try { const t = localStorage.getItem("ct.theme") || localStorage.getItem("cblab.
   const worse = (r) => { let p = +r.price; if (r.price_1s !== null && r.price_1s !== "" && r.price_1s !== undefined) p = Math.max(p, +r.price_1s);
     p = Math.min(p, 0.999); return 10 * ((+r.win) - p - fee(p)) / p; };
   const counts = (r) => r.lag_s !== undefined && r.lag_s !== null && r.lag_s !== "" && +r.lag_s <= 2;
-  fetch(SRC + "?t=" + Date.now(), { cache: "no-store" }).then((r) => r.ok ? r.json() : Promise.reject(r.status)).then((d) => {
-    const t = d.test || {}, v = t.verdict || {}, c = t.conservative, fav = (t.controls || {}).favourite, st = d.status || {}, ck = t.checks;
-    const ageMin = Math.round((Date.now() - new Date(d.updated_utc.replace(" ", "T") + "Z")) / 60000);
-    $("pb-src").textContent = "Live: last report " + local(d.updated_utc) + " (" + ageMin + " min ago). Updates every 30 minutes. " + (v.text || "");
+  const get = (u) => fetch(u + "?t=" + Date.now(), { cache: "no-store" }).then((r) => r.ok ? r.json() : Promise.reject(r.status));
+  Promise.all([get(SRC), get(FINAL).catch(() => null)]).then(([d, fin]) => {
+    const t = (fin && fin.test) || d.test || {}, c = t.conservative, fav = (t.controls || {}).favourite, act = (t.verdict || {}).activity;
+    $("pb-src").textContent = "Stopped on 3 December 2026; these are the final results. Last report from the bot: " + local(d.updated_utc) + ".";
     const n = c ? c.n : 0;
-    const state = { collecting: ["Collecting", "cb-warn"], undecided: ["Undecided", "cb-warn"], edge: ["Edge confirmed", "cb-good"], no_edge: ["No edge", "cb-bad"], not_proven: ["Not proven", "cb-bad"], stopped_low_activity: ["Stopped early", "cb-bad"] }[v.state] || ["—", ""];
-    const delay = st.book_delay_s ? st.book_delay_s.p95 : null;
-    const healthy = ageMin <= 45 && (!delay || delay <= 2);
     $("pb-tiles").replaceChildren(
-      (() => {
-        const done = Math.min(n, 300), pctDone = Math.round(done / 300 * 100);
-        const el = tile("Progress to a verdict", done + " / 300", v.state === "collecting" || !v.state
-          ? pctDone + "% of the trades needed · verdict: " + state[0].toLowerCase() + (v.activity && v.activity.expected
-              ? " · activity check 11 Dec: " + v.activity.trades + " trades vs ~" + Math.round(v.activity.expected) + " expected" : "")
-          : "Verdict: " + state[0], v.state === "collecting" || !v.state ? "" : state[1]);
-        const bar = document.createElement("div");
-        bar.style.cssText = "height:8px;border-radius:4px;background:var(--cds-chart-grid);margin:8px 0 6px;overflow:hidden";
-        const fill = document.createElement("div");
-        fill.style.cssText = "height:100%;width:" + Math.max(pctDone, done ? 2 : 0) + "%;background:" + dash.colors[0] + ";border-radius:4px";
-        bar.append(fill); el.insertBefore(bar, el.lastChild);
-        return el;
-      })(),
+      tile("Status", "Stopped", "price feed withdrawn by Polymarket · " + n + " of the 300 trades the rules needed, so no official verdict", "cb-warn"),
       ...(c ? [
-        tile("Return per $1, worse price", pct(c.mean), (c.lo != null ? "95% range " + pct(c.lo) + " to " + pct(c.hi) + " · " + n + " trades" : n + (n === 1 ? " trade" : " trades") + " so far, range needs 2+") + (c.mean < -1 ? " · below −100% because the fee is paid on top of the stake" : "") + (t.stake_fits_at_best_ask_pct != null ? " · the full $10 was on offer at the best price in " + Math.round(t.stake_fits_at_best_ask_pct) + "% of trades; the rest assume a fill a real order might not get" : ""), c.mean >= 0 ? "cb-good" : "cb-bad"),
-        tile("Always buy the favourite, same windows", fav ? pct(fav.mean) : "—", "the bar the bot has to beat" + (fav && fav.n != null ? " · " + fav.n + (fav.n === 1 ? " trade" : " trades") + " so far" + (fav.n < 30 ? ", too few to judge" : "") : ""), "")
-      ] : [
-        tile("Checks since the freshness check", ck ? ck.total.toLocaleString("en-US") : "—", ck ? ck.no_trade + " no edge · " + ck.skipped + " skipped (stale or missing data)" : "", ""),
-        tile("Trades that count", "0", "it only buys when the edge after fees is over 2¢; most checks find the market already priced right", "cb-warn")
-      ]),
-      tile("Bot health", healthy ? "Running" : "Check", "report " + ageMin + " min ago · order-book delay " + (delay != null ? delay.toFixed(2) + " s" : "—") + " (limit 2 s)", healthy ? "cb-good" : "cb-bad"));
+        tile("Return per $1, worse price", pct(c.mean), (c.lo != null ? "95% range " + pct(c.lo) + " to " + pct(c.hi) + " · " + n + " trades" : n + " trades") + (t.stake_fits_at_best_ask_pct != null ? " · the full $10 was on offer at the best price in " + Math.round(t.stake_fits_at_best_ask_pct) + "% of trades" : ""), c.mean >= 0 ? "cb-good" : "cb-bad"),
+        tile("Always buy the favourite, same windows", fav ? pct(fav.mean) : "—", "the bar the bot had to beat" + (fav && fav.n != null ? " · " + fav.n + " trades, too few to judge on their own" : ""), "")
+      ] : []),
+      tile("Trading chances found", act ? Math.round(act.ratio * 100) + "%" : "—", act ? act.trades + " trades in " + act.windows.toLocaleString("en-US") + " checked windows vs ~" + Math.round(act.expected) + " expected from the backtest" : "", act && act.ratio < 1 / 3 ? "cb-bad" : ""));
     const tb = $("pb-table").tBodies[0]; tb.replaceChildren();
     (d.recent || []).slice(0, 25).forEach((r) => {
       const tr = tb.insertRow(), p = worse(r), ok = counts(r);
@@ -524,8 +508,8 @@ try { const t = localStorage.getItem("ct.theme") || localStorage.getItem("cblab.
        [r.result + (+r.win ? " ✓" : " ✗"), "cb-l " + (+r.win ? "cb-good" : "cb-bad")], [usd(p), p >= 0 ? "cb-good" : "cb-bad"], [ok ? "Yes" : "No (before freshness check)", "cb-l"]]
         .forEach(([val, cls]) => { const td = tr.insertCell(); td.textContent = val; if (cls) td.className = cls; });
     });
-    if (!(d.recent || []).length) { const td = tb.insertRow().insertCell(); td.colSpan = 8; td.textContent = "No trades yet."; }
-  }).catch(() => { $("pb-tiles").replaceChildren(Object.assign(document.createElement("div"), { className: "cb-pending", textContent: "Couldn't load Polybot's live log." })); });
+    if (!(d.recent || []).length) { const td = tb.insertRow().insertCell(); td.colSpan = 8; td.textContent = "No trades."; }
+  }).catch(() => { $("pb-tiles").replaceChildren(Object.assign(document.createElement("div"), { className: "cb-pending", textContent: "Couldn't load Polybot's results." })); });
 })();
 </script>
 
