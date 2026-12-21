@@ -1,17 +1,17 @@
 {
- "updated_utc": "2026-12-14 00:41",
+ "updated_utc": "2026-12-21 00:41",
  "started": "2026-11-16",
- "weeks": 4,
+ "weeks": 5,
  "switches": 0,
  "signal": "USDT",
  "action": "stay in USDT",
- "btc_close": 47601.21,
- "sma20": 71803.26,
- "gap_pct": -33.71,
+ "btc_close": 46442.97,
+ "sma20": 70946.91,
+ "gap_pct": -34.54,
  "paper_usdt": 1000.0,
- "hold_btc_usdt": 776.12,
+ "hold_btc_usdt": 757.24,
  "paper_return_pct": 0.0,
- "hold_return_pct": -22.39,
+ "hold_return_pct": -24.28,
  "fee_per_switch_pct": 0.1,
  "start_usdt": 1000.0,
  "rows": [
@@ -54,6 +54,16 @@
    "action": "stay in USDT",
    "paper_usdt": 1000.0,
    "hold_btc_usdt": 776.12
+  },
+  {
+   "week_closed": "2026-12-14",
+   "btc_close": 46442.97,
+   "sma20": 70946.91,
+   "gap_pct": -34.54,
+   "signal": "USDT",
+   "action": "stay in USDT",
+   "paper_usdt": 1000.0,
+   "hold_btc_usdt": 757.24
   }
  ]
 }
